@@ -1,5 +1,5 @@
 # Snowman solder kit
-This charming solder kit for kids (or others with short attention spans) is [available from Maketronics webshop](https://maketronics.no/shop/snowman-solder-kit/). This repository holds the [schematic](../schematic/Snowman.pdf) and code that comes with the kit.
+This charming solder kit for kids (or others with short attention spans) is [available from Maketronics webshop](https://maketronics.no/shop/snowman-solder-kit/). This repository holds the [schematic](../schematic/Snowman.pdf) and code that comes with the kit. We provide the code to work with both Arduino and PlatformIO.
 
 ![Snowman kit contents](./img/snowman_kit_front.jpg)
 
