@@ -1,3 +1,5 @@
+#include <Arduino.h>
+
 /*
    Snowman - Red nose with cross-fading blue tummy LEDs
    Microcontroller: ATtiny412 (megaTinyCore)
@@ -17,7 +19,7 @@
    3. Be sure to set the BOD to 1.8V or 2.6V, or the device will not work when running
       off a 3V coin cell.
 
-   See picture in repository of the settings for a visual guide.
+   See picture in repository of the settings for a visual guide. 
 */
 
 #include <avr/sleep.h>
@@ -58,7 +60,7 @@ const uint8_t TWINKLE_CHANCE = 12;
 const unsigned int START_FADE_TIME = 200;
 
 const unsigned long SLEEP_TIMEOUT = 10000;
-const unsigned long LONG_SLEEP_TIMEOUT = 60000*1;
+const unsigned long LONG_SLEEP_TIMEOUT = 60000*10;
 
 const uint8_t tummyLEDs[3] = {LED2, LED3, LED4};
 
@@ -178,7 +180,7 @@ void doStartAnimation() {
   digitalWrite(LED3, LOW);
   digitalWrite(LED4, LOW);
   delay(150);
-
+  
   // Twinkle: random LEDs flash on and fade away quickly.
   // After TWINKLE_TIME no new sparkles start, and the last ones die out.
   const unsigned int twinkleFrames = TWINKLE_TIME / TWINKLE_FRAME_TIME;
@@ -216,7 +218,7 @@ void doContinuousAnimation() {
     fadeOut = 0;
   }
 
-  analogWrite(tummyLEDs[step], fadeOut);
+  analogWrite(tummyLEDs[(step) % 3], fadeOut);
   analogWrite(tummyLEDs[(step + 1) % 3], fadeIn);
   analogWrite(tummyLEDs[(step + 2) % 3], 0);
 }
